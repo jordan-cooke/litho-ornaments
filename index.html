@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LithoOrnaments | Free 3D Printable Lithophane Ornament Maker</title><meta name="description" content="Turn a photo into a round lithophane Christmas ornament with curved text and a hanging tab. Download an STL for 3D printing. Photos stay on your device.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#193e36;font:15px/1.45 system-ui}main{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 410px;gap:32px;padding:26px}section{align-self:start;position:sticky;top:24px;text-align:center;background:radial-gradient(ellipse at 45% 35%,#31594f,#122e2c);border-radius:24px;color:#fff;padding:22px 12px}canvas{display:block;width:min(100%,66vh);margin:auto;touch-action:none;cursor:grab;filter:drop-shadow(1px 10px 13px #041e1c88)}canvas:active{cursor:grabbing}h1{font:36px Georgia;margin:4px 0 20px}small{letter-spacing:2px;color:#97502d;font-weight:700}details,.box{background:white;border:1px solid #dedfd6;border-radius:14px;padding:14px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;font-size:16px}label{display:block;font-size:14px;font-weight:550}input,select,button{font:inherit;accent-color:#176451;max-width:100%}input:not([type=checkbox]),select,button{display:block;width:100%;border:1px solid #ced7cf;border-radius:7px;background:white;padding:7px;color:inherit;margin:4px 0}input[type=range]{padding:0}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 6px 2px 0}button,input[type=file]{cursor:pointer}button{font-weight:650}button:disabled{opacity:.55;cursor:default}#save{background:#145843;color:white;padding:12px;border:0}p{margin:8px 0;font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.pair>*{min-width:0}#stats{font-weight:600;color:#ffe0af}#err{color:#922c18;font-weight:600}#hint{color:#d2e3dc}.modes{display:flex;justify-content:center;gap:10px}.modes button{color:white;background:transparent;border-color:#ffffff55;width:auto;padding:7px 18px}.modes [aria-pressed=true]{background:#fff4dc;color:#12392e}footer{position:sticky;bottom:0;background:#f5f3ed;padding:6px 0}#reset{width:auto;font-size:13px;padding:2px 9px;float:right;margin:0} @media(max-width:840px){main{display:block;padding:12px}section{position:relative;top:0;margin-bottom:18px}canvas{width:min(100%,46vh)}}
+.sizes{display:flex;gap:6px}.sizes button{background:#f5f3ed}.sizes button[aria-pressed=true]{background:#145843;color:white}#sizing{border-top:4px solid #ba7946}#sizing strong{font:22px Georgia}#sizeSlide{margin:10px 0 14px}#quality{color:#ffdfaf}#sizing input[type=number]{font-size:18px;font-weight:650}
+</style>
+<main><section><div class="modes"><button id="light" aria-pressed="true">Backlit</button><button id="surface" aria-pressed="false">Surface</button></div>
+<canvas id="preview" width="1200" height="1200" aria-label="Round ornament preview"></canvas>
+<div id="stats"></div><p id="quality"></p><p id="hint">Choose a photo to begin. Everything stays on this device.</p></section>
+<div><small>3D PRINTABLE LITHOPHANE MAKER</small><h1>LithoOrnaments</h1>
+<div class="box" id="sizing"><strong>Ornament diameter</strong>
+<p>Across the round part, including the frame. The tab adds height.</p>
+<div class="sizes"><button data-mm="76.2">3″</button><button data-mm="88.9">3½″</button><button data-mm="100">100 mm</button><button data-mm="101.6">4″</button><button data-mm="127">5″</button></div>
+<div class="pair"><label>Millimeters<input id="diam" type="number" value="100" min="30" max="250" step="0.1"></label><label>Inches<input type="number" id="inches" min="1.18" max="9.85" value="3.937" step="any"></label></div>
+<input type="range" id="sizeSlide" aria-label="Ornament diameter in millimeters" min="30" max="250" value="100" step=".1">
+<label><input type="checkbox" id="linkSize" checked>Scale frame width and text band with size</label></div>
+<div class="box"><label>Choose a photo<input type="file" id="file" accept="image/*"></label>
+<label><input id="autoTone" type="checkbox" checked>Automatically enhance photo contrast</label><button id="reset">Reset crop</button><label>Zoom<input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
+<div class="pair"><label>Brightness<input id="bright" type="range" min="-100" max="100" value="0"></label><label>Contrast<input id="contrast" type="range" min="-90" max="100" value="0"></label></div></div>
+<div class="box"><label><input id="letters" type="checkbox" checked>Curved lettering</label>
+<div id="words"><div class="pair"><label>Top<input id="topline" value="Merry Christmas" maxlength="40"></label><label>Bottom<input id="year" value="2026" maxlength="32"></label></div>
+<div class="pair"><label>Font<select id="font"><option value="Old English Text MT">Old English</option><option>Georgia</option><option>Arial</option></select></label><label>Text band (mm)<input id="band" type="number" min="3" max="50" value="14" step=".01"></label></div></div></div>
+<details open><summary>Frame · mm</summary><div class="pair"><label>Frame width<input id="rim" type="number" value="5" min=".5" max="50" step=".01"></label><label>Frame thickness<input id="thick" type="number" min="1" max="15" value="5" step=".1"></label></div></details>
+<div class="box"><label><input type="checkbox" id="tab" checked>Hanging tab</label><div id="hook"><div class="pair"><label>Width (mm)<input id="width" type="number" min="4" max="40" step=".5" value="7.5"></label><label>Hole diameter (mm)<input id="hole" type="number" min="1" max="35" value="3" step=".5"></label><label>Hole center above rim (mm)<input id="rise" type="number" min="1" max="40" value="5" step=".5"></label><label>Presets<select id="preset"><option>Hook</option><option>Ribbon</option><option>Custom</option></select></label></div></div></div>
+<details><summary>Photo thickness &amp; detail</summary><div class="pair"><label>Minimum (mm)<input id="lo" type="number" min=".3" max="6" step=".1" value=".8"></label><label>Maximum (mm)<input id="hi" type="number" min=".5" max="12" step=".1" value="3.2"></label></div>
+<label>Resolution (mm per pixel)<select id="res"><option value="auto" selected>High quality · automatic</option><option value=".1">0.10 · Fine</option><option value=".15">0.15 · Standard</option><option value=".2">0.20 · Medium</option><option value=".3">0.30 · Draft</option></select></label><p>High quality uses 0.10 mm per pixel and adjusts for large ornaments to keep the STL under 220 MB. Darker areas print thicker.</p></details>
+<footer><p role="alert" id="err"></p><button id="save" disabled>Download STL</button><button id="png" disabled>Save image only · PNG</button><p id="note">STL includes the frame and optional tab. PNG contains the photo and optional lettering.</p></footer></div></main>
+<script>
+const $=id=>document.getElementById(id),c=$('preview'),ctx=c.getContext('2d'),art=document.createElement('canvas'),g=art.getContext('2d',{willReadFrequently:true});
+let img,x=0,y=0,drag,mode=false,scale,config,frame,busy=false;
+let rimRatio=.05,bandRatio=.14;
+function ratios(){const d=+$('diam').value;if(d>=30&&d<=250){if(+$('rim').value>0)rimRatio=+$('rim').value/d;if(+$('band').value>0)bandRatio=+$('band').value/d}}
+function sizeFrom(id,mm){
+ if(id!=='diam')$('diam').value=mm?+mm.toFixed(3):'';
+ if(id!=='inches')$('inches').value=mm?+(mm/25.4).toFixed(3):'';
+ if(mm>=30&&mm<=250){
+ $('sizeSlide').value=mm;
+ if($('linkSize').checked){
+ $('rim').value=Math.min(50,Math.max(.5,+(mm*rimRatio).toFixed(2)));
+ $('band').value=Math.min(50,Math.max(3,+(mm*bandRatio).toFixed(2)))}
+ }
+ update()
+}
+for(const b of document.querySelectorAll('[data-mm]'))b.onclick=()=>sizeFrom('preset',+b.dataset.mm);
+function settings(){
+ const p={tab:$('tab').checked,text:$('letters').checked,res:+$('res').value};
+ $('words').hidden=!p.text;$('hook').hidden=!p.tab;
+ for(const e of document.querySelectorAll('input[type=number]')){
+ if(e.id==="inches")continue; if(e.closest('[hidden]'))continue;
+ if(!e.value||+e.value<+e.min||+e.value>+e.max)throw Error(e.parentNode.textContent+' must be between '+e.min+' and '+e.max+'.');
+ p[e.id]=+e.value}
+ for(const b of document.querySelectorAll('[data-mm]'))b.setAttribute('aria-pressed',Math.abs(p.diam-Number(b.dataset.mm))<.001);
+ p.R=p.diam/2;p.r=p.R-p.rim;p.photo=p.r-(p.text?p.band:0);
+ if($('res').value==='auto')p.res=Math.max(.10,Math.ceil(p.r/816*1000)/1000);
+ if(p.photo<5)throw Error('Leave at least 10 mm for the photo. Reduce the frame or text band.');
+ if(p.hi<=p.lo||p.thick<=p.hi)throw Error('Keep minimum below maximum, and frame thickness above maximum.');
+ p.a=p.tab?p.width/2:0;p.h=p.tab?p.rise+p.a:0;
+ if(p.tab&&(p.width<p.hole+2||p.rise<p.hole/2+1))throw Error('Leave at least 1 mm around the hole. Increase the tab width or height.');
+ if(p.tab&&(p.a>p.R*.55||p.rise<=p.R*(1/Math.sqrt(1-(p.a/p.R)**2)-1)+.1))throw Error('Make the tab narrower or increase the height for this diameter.');
+ return p
+}
+function arc(str,side,p,N){
+ const face=$('font').value;
+ g.font=(face==='Old English Text MT'?'':'bold ')+'200px "'+face+'", Georgia, serif';
+ const chars=Array.from(str.trim()),widths=chars.map(ch=>g.measureText(ch).width+16);
+ const m=g.measureText(str.trim()),baseline=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+ const band=N*p.band/(2*p.r),radius=(N-band)/2,sum=widths.reduce((a,b)=>a+b,0);
+ const k=Math.min(.71*band/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent||1),2.68*radius/(sum||1),band/185);
+ let a=-sum*k/2/radius;
+ g.fillStyle='#111';g.textAlign='center';g.textBaseline='alphabetic';
+ chars.forEach((ch,i)=>{const d=widths[i]*k/radius;g.save();g.rotate(side*(a+d/2));g.translate(0,-side*radius);g.scale(k,k);g.lineWidth=4;g.strokeStyle='#111';g.lineJoin='round';g.strokeText(ch,0,baseline);g.fillText(ch,0,baseline);g.restore();a+=d})
+}
+function enhance(N,rad){
+ const im=g.getImageData(0,0,N,N),d=im.data,hist=new Uint32Array(256),mid=N/2;
+ let total=0;
+ for(let j=0;j<N;j+=3){
+ const span=Math.sqrt(Math.max(0,rad*rad-(j+.5-mid)**2));
+ for(let i=Math.ceil(mid-span);i<mid+span-1;i+=3){hist[d[4*(j*N+i)]]++;total++}}
+ function percentile(f){let n=0;for(let i=0;i<256;i++){n+=hist[i];if(n>=total*f)return i}return 255}
+ const auto=$('autoTone').checked,low=auto?percentile(.005):0,high=auto?percentile(.995):255;
+ const gain=auto?Math.max(1,Math.min(1.55,247/Math.max(1,high-low))):1;
+ const offset=Math.max(255*(1-gain),Math.min(0,127.5-(low+high)*gain/2));
+ const table=new Uint8ClampedArray(256);
+ for(let i=0;i<256;i++)table[i]=((gain*i+offset-127.5)*(1+Number($('contrast').value)/100)+127.5)+Number($('bright').value)*1.5;
+ for(let j=0;j<N;j++){
+ const span=Math.sqrt(Math.max(0,rad*rad-(j+.5-mid)**2));
+ for(let i=Math.ceil(mid-span-.5);i<mid+span-.5;i++){
+ const k=4*(j*N+i);d[k]=d[k+1]=d[k+2]=table[d[k]]}}
+ g.putImageData(im,0,0)
+}
+function artwork(p,N){
+ art.width=art.height=N;const rad=N/2*p.photo/p.r;
+ g.fillStyle='white';g.fillRect(0,0,N,N);g.save();g.translate(N/2,N/2);g.save();g.beginPath();g.arc(0,0,rad,0,Math.PI*2);g.clip();
+ if(img){const z=+$('zoom').value/Math.min(img.width,img.height),w=img.width*z,h=img.height*z;
+ const clamp=(v,m)=>Math.min(m,Math.max(-m,v));x=clamp(x,(w-1)/2);y=clamp(y,(h-1)/2);
+ g.imageSmoothingQuality='high';g.filter='grayscale(100%)';
+ g.drawImage(img,(2*x-w)*rad,(2*y-h)*rad,2*w*rad,2*h*rad)}
+ else{g.fillStyle='#dce3de';g.fillRect(-rad,-rad,2*rad,2*rad);g.fillStyle='#375748';g.font=rad*.15+'px Georgia';g.textAlign='center';g.fillText('Your photo',0,rad*.05)}
+ g.restore();if(img)enhance(N,rad);if(p.text){arc($('topline').value,1,p,N);arc($('year').value,-1,p,N)}g.restore()
+}
+function render(){
+ $('err').textContent='';config=null;$('save').disabled=$('png').disabled=true;
+ try{config=settings()}catch(e){$('err').textContent=e.message;return}
+ const p=config;scale=1090/(p.diam+p.h);artwork(p,1050);
+ ctx.clearRect(0,0,1200,1200);ctx.save();ctx.translate(600,600+p.h*scale/2);ctx.scale(scale,scale);
+ const grad=ctx.createLinearGradient(-p.R,-p.R,p.R,p.R);grad.addColorStop(0,'#fffdf2');grad.addColorStop(.6,'#dfd5bf');grad.addColorStop(1,'#b5a98f');ctx.fillStyle=grad;
+ if(p.tab){ctx.beginPath();ctx.arc(0,-p.R-p.rise,p.a,Math.PI,2*Math.PI);ctx.lineTo(p.a,0);ctx.lineTo(-p.a,0);ctx.closePath();ctx.fill();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(0,-p.R-p.rise,p.hole/2,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
+ ctx.beginPath();ctx.arc(0,0,p.R,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.clip();
+ if(mode&&img){const im=g.getImageData(0,0,1050,1050),d=im.data,src=d.slice();for(let i=4204;i<d.length-4204;i+=4){const b=215+(.52*(src[i-4]-src[i+4])+.65*(src[i-4200]-src[i+4200]))*(p.hi-p.lo)/2;d[i]=b;d[i+1]=b*.96;d[i+2]=b*.89}g.putImageData(im,0,0)}
+ ctx.drawImage(art,-p.r,-p.r,2*p.r,2*p.r);ctx.strokeStyle='#77654366';ctx.lineWidth=6/scale;ctx.stroke();ctx.restore();
+ $('stats').textContent=p.diam+' × '+ +(p.diam+p.h).toFixed(2)+' mm overall   ·   '+ +(2*p.photo).toFixed(2)+' mm photo';
+ $('quality').textContent=(p.diam/25.4).toFixed(2)+'″ wide × '+((p.diam+p.h)/25.4).toFixed(2)+'″ tall   ·   '+p.res.toFixed(3)+' mm/pixel';
+ const mb=Math.PI*(p.r/p.res)**2/10000+1.5;
+ $('save').textContent='Download STL  ·  ~'+Math.ceil(mb)+' MB';
+ $('save').disabled=!img||busy||mb>220;$('png').disabled=!img||busy;
+ if(mb>220)$('err').textContent='Choose a coarser resolution or smaller diameter for an STL below 220 MB.'
+}
+function update(){cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const pic=new Image();pic.src=URL.createObjectURL(f);
+try{await pic.decode();img=pic;$('reset').click();$('hint').textContent='Drag to reposition the photo. Preview shading is approximate.'}
+catch{$('hint').textContent='Could not open this photo. Try JPG or PNG.'}finally{URL.revokeObjectURL(pic.src)}};
+$('reset').onclick=()=>{x=y=0;$('zoom').value=1;update()};
+$('preset').onchange=e=>{const i=e.target.selectedIndex;if(i<2){[$('width').value,$('hole').value,$('rise').value]=i?[13,7,7]:[7.5,3,5];update()}};
+document.oninput=e=>{
+ const id=e.target.id;
+ if(['diam','inches','sizeSlide'].includes(id))return sizeFrom(id,+e.target.value*(id==='inches'?25.4:1));
+ if(['linkSize','rim','band'].includes(id))ratios();
+ if(['width','hole','rise'].includes(e.target.id))$('preset').selectedIndex=2;update()};
+for(const id of ['light','surface'])$(id).onclick=()=>{mode=id==='surface';$('surface').setAttribute('aria-pressed',mode);$('light').setAttribute('aria-pressed',!mode);update()};
+c.onpointerdown=e=>{if(!config)return;c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,1200/c.clientWidth/scale/(2*config.photo)]};
+c.onpointermove=e=>{if(!drag)return;x=drag[2]+drag[4]*(e.clientX-drag[0]);y=drag[3]+drag[4]*(e.clientY-drag[1]);update()};
+c.onlostpointercapture=()=>drag=null;
+function download(blob,ext,diameter){const link=document.createElement('a');link.download='Ornament-'+diameter+'mm.'+ext;link.href=URL.createObjectURL(blob);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)}
+$('png').onclick=()=>{render();if(config){const p=config;artwork(p,2400);art.toBlob(b=>download(b,'png',p.diam))}}
+function mesh(p,data,N){
+ const {R,r,res,a,thick:T}=p,pi=Math.PI,tau=2*pi,L=Math.ceil(r/res);
+ const count=i=>Math.max(8,Math.ceil(tau*i));
+ const split=Math.asin(a/R),start=pi/2-split;
+ const base=p.tab?Math.max(16,Math.ceil(2*split*R/.2)):0,rest=Math.ceil((tau-2*split)*R/.3),M=base+rest;
+ const side=p.tab?Math.ceil((p.rise+R-Math.sqrt(R*R-a*a))/.2):0,cap=p.tab?Math.max(48,Math.ceil(pi*a/.2)):0,K=base+side*2+cap;
+ let total=3*count(L)+M+3*rest+base+6*K+2*(K-base);
+ for(let i=1;i<=L;i++)total+=count(i)+(i===1?0:count(i-1));
+ const buffer=new ArrayBuffer(84+50*total),view=new DataView(buffer);let pos=84;
+ function vec(x,y,z){view.setFloat32(pos,x,true);view.setFloat32(pos+4,y,true);view.setFloat32(pos+8,z,true);pos+=12}
+ function tri(A,B,C){
+ const u=B[0]-A[0],v=B[1]-A[1],w=B[2]-A[2],d=C[0]-A[0],e=C[1]-A[1],f=C[2]-A[2];
+ const x=v*f-w*e,y=w*d-u*f,z=u*e-v*d,l=Math.sqrt(x*x+y*y+z*z);
+ if(!l)throw Error('Degenerate triangle');vec(x/l,y/l,z/l);vec(...A);vec(...B);vec(...C);pos+=2}
+ const back=P=>[P[0],P[1],0],wall=(A,B)=>{tri(back(A),back(B),B);tri(back(A),B,A)};
+ function sample(x,y){
+ const u=Math.min(N-1.001,Math.max(0,(x/r+1)*N/2-.5)),v=Math.min(N-1.001,Math.max(0,(1-y/r)*N/2-.5));
+ const i=u|0,j=v|0,s=u-i,t=v-j,k=4*(j*N+i),h=k+4*N;
+ const val=((1-s)*data[k]+s*data[k+4])*(1-t)+((1-s)*data[h]+s*data[h+4])*t;
+ return p.hi-(p.hi-p.lo)*val/255}
+ function stitch(A,B,angles){
+ let i=0,j=0,m=A.length,n=B.length;
+ while(i<m||j<n){
+ const U=A[i%m],V=B[j%n];
+ if(j<n&&(i===m||(angles?angles[j+1]:(j+1)/n)<=(i+1)/m)){tri(U,V,B[(j+1)%n]);j++}
+ else{tri(U,V,A[(i+1)%m]);i++}
+ }}
+ const center=[0,0,sample(0,0)],origin=[0,0,0];let ring;
+ for(let i=1;i<=L;i++){
+ const n=count(i),B=[];
+ for(let j=0;j<n;j++){const angle=start+tau*j/n,x=r*i/L*Math.cos(angle),y=r*i/L*Math.sin(angle);B.push([x,y,sample(x,y)])}
+ if(i===1)for(let j=0;j<n;j++)tri(center,B[j],B[(j+1)%n]);else stitch(ring,B);ring=B}
+ const lip=ring.map(([x,y])=>[x,y,T]);
+ for(let j=0;j<lip.length;j++){const k=(j+1)%lip.length;tri(ring[j],lip[j],lip[k]);tri(ring[j],lip[k],ring[k])}
+ const outer=[],angles=[];
+ for(let j=0;j<M;j++){
+ const t=j<base?2*split*j/base:2*split+(tau-2*split)*(j-base)/rest;
+ angles.push(t/tau);outer.push([R*Math.cos(start+t),R*Math.sin(start+t),T])}
+ angles.push(1);stitch(lip,outer,angles);
+ for(let j=0;j<M;j++){const A=outer[j],B=outer[(j+1)%M];tri(origin,back(B),back(A));if(j>=base)wall(A,B)}
+ if(p.tab){
+ const path=outer.slice(0,base+1).reverse(),cy=R+p.rise,y0=outer[0][1];
+ for(let j=1;j<side;j++)path.push([a,y0+(cy-y0)*j/side,T]);
+ for(let j=0;j<=cap;j++)path.push([a*Math.cos(pi*j/cap),cy+a*Math.sin(pi*j/cap),T]);
+ for(let j=1;j<side;j++)path.push([-a,cy-(cy-y0)*j/side,T]);
+ const hole=path.map(([x,y])=>{const k=p.hole/2/Math.hypot(x,y-cy);return [x*k,cy+(y-cy)*k,T]});
+ for(let i=0;i<K;i++){const j=(i+1)%K,A=path[i],B=path[j],U=hole[i],V=hole[j];
+ tri(U,A,B);tri(U,B,V);tri(back(U),back(B),back(A));tri(back(U),back(V),back(B));wall(V,U);if(i>=base)wall(A,B)}
+ }
+ if(pos!==buffer.byteLength)throw Error('Triangle count mismatch');
+ view.setUint32(80,total,true);return buffer
+}
+$('save').onclick=async()=>{
+ render();if(!config||$('save').disabled)return;
+ const p=config,N=Math.ceil(4*p.r/p.res);artwork(p,N);const data=g.getImageData(0,0,N,N).data;
+ busy=true;$('save').disabled=true;$('save').textContent='Building STL…';
+ await new Promise(resolve=>setTimeout(resolve,60));
+ try{const buf=mesh(p,data,N);download(new Blob([buf],{type:'model/stl'}),'stl',p.diam);$('note').textContent='Open the STL flat side down. For smoother shading, choose Fine or High Quality in the slicer if available.'}
+ catch(e){$('note').textContent='Export failed. '+e.message+' Try a coarser resolution.'}finally{busy=false;render()}
+};render()
+</script></html>
+
